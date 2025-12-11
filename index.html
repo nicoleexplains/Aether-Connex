@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AetherConnex | Digital Seance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+      body {
+        background-color: #020617;
+        color: #e2e8f0;
+        font-family: 'Share Tech Mono', monospace;
+      }
+      .font-mystic {
+        font-family: 'Cinzel', serif;
+      }
+      .scanline {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100px;
+        z-index: 10;
+        background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(34, 211, 238, 0.05) 50%, rgba(0,0,0,0) 100%);
+        opacity: 0.1;
+        pointer-events: none;
+        animation: scanline 10s linear infinite;
+      }
+      @keyframes scanline {
+        0% { transform: translateY(-100vh); }
+        100% { transform: translateY(100vh); }
+      }
+      .flicker-text {
+        animation: flicker 3s infinite alternate;
+      }
+      @keyframes flicker {
+        0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+          opacity: 1;
+          text-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
+        }
+        20%, 24%, 55% {
+          opacity: 0.4;
+          text-shadow: none;
+        }
+      }
+
+      /* Mood Effects */
+      .mood-fx-calm {
+        box-shadow: inset 0 0 80px rgba(34, 211, 238, 0.1);
+        animation: calm-pulse 5s infinite ease-in-out;
+      }
+      @keyframes calm-pulse {
+        0%, 100% { box-shadow: inset 0 0 40px rgba(34, 211, 238, 0.05); background-color: rgba(34, 211, 238, 0.01); }
+        50% { box-shadow: inset 0 0 100px rgba(34, 211, 238, 0.15); background-color: rgba(34, 211, 238, 0.03); }
+      }
+
+      .mood-fx-agitated {
+        box-shadow: inset 0 0 50px rgba(220, 38, 38, 0.2);
+        background: rgba(220, 38, 38, 0.05);
+        animation: agitated-flicker 0.1s infinite;
+      }
+      @keyframes agitated-flicker {
+        0% { opacity: 0.9; transform: translateX(0); }
+        25% { opacity: 1; background: rgba(220, 38, 38, 0.08); transform: translateX(1px); }
+        50% { opacity: 0.8; transform: translateX(-1px); }
+        75% { opacity: 0.95; background: rgba(220, 38, 38, 0.02); }
+        100% { opacity: 0.9; transform: translateX(0); }
+      }
+
+      .mood-fx-playful {
+        background: radial-gradient(circle at 50% 50%, rgba(217, 70, 239, 0.05), transparent 70%);
+        animation: playful-shift 8s ease infinite;
+      }
+      @keyframes playful-shift {
+        0% { filter: hue-rotate(0deg); opacity: 0.8; }
+        50% { opacity: 1; }
+        100% { filter: hue-rotate(90deg); opacity: 0.8; }
+      }
+
+      .mood-fx-confused {
+         background: rgba(251, 191, 36, 0.02);
+         animation: confused-haze 4s infinite alternate;
+      }
+      @keyframes confused-haze {
+        0% { backdrop-filter: blur(0px); box-shadow: inset 0 0 20px rgba(251, 191, 36, 0.05); }
+        30% { backdrop-filter: blur(1px); }
+        100% { backdrop-filter: blur(2px); box-shadow: inset 0 0 60px rgba(251, 191, 36, 0.15); }
+      }
+      
+      .mood-fx-dark {
+        background-color: rgba(0,0,0,0.6);
+        box-shadow: inset 0 0 150px rgba(0,0,0,0.95);
+        animation: dark-brood 10s infinite alternate;
+      }
+      @keyframes dark-brood {
+        0% { box-shadow: inset 0 0 100px rgba(0,0,0,0.8); }
+        100% { box-shadow: inset 0 0 200px rgba(0,0,0,1); }
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.32.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <div class="scanline"></div>
+  </body>
+</html>
